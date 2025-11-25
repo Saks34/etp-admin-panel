@@ -1,0 +1,670 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@theme {
+  /* === Revolutionary Color Palette for Admin === */
+
+  /* Electric Admin Colors */
+  --color-admin-cyan: oklch(0.82 0.18 200);
+  --color-admin-violet: oklch(0.72 0.22 290);
+  --color-admin-magenta: oklch(0.75 0.24 330);
+  --color-admin-emerald: oklch(0.78 0.18 155);
+  --color-admin-amber: oklch(0.8 0.16 65);
+  --color-admin-rose: oklch(0.76 0.2 15);
+
+  /* Deep Premium Darks */
+  --color-void-950: oklch(0.08 0.015 275);
+  --color-void-900: oklch(0.14 0.02 275);
+  --color-void-800: oklch(0.2 0.025 275);
+  --color-void-700: oklch(0.28 0.03 275);
+  --color-void-600: oklch(0.38 0.04 275);
+
+  /* Luminous Accents */
+  --color-glow-cyan: oklch(0.9 0.2 195 / 0.8);
+  --color-glow-purple: oklch(0.8 0.25 285 / 0.8);
+  --color-glow-pink: oklch(0.85 0.22 340 / 0.8);
+
+  /* Glass Surfaces */
+  --glass-surface-1: oklch(1 0 0 / 0.04);
+  --glass-surface-2: oklch(1 0 0 / 0.08);
+  --glass-surface-3: oklch(1 0 0 / 0.12);
+  --glass-border: oklch(1 0 0 / 0.15);
+
+  /* Typography */
+  --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+
+  /* Premium Shadows */
+  --shadow-divine-sm: 0 2px 8px oklch(0 0 0 / 0.12), 0 0 20px oklch(0.7 0.2 285 / 0.15);
+  --shadow-divine-md: 0 4px 16px oklch(0 0 0 / 0.15), 0 0 30px oklch(0.7 0.2 285 / 0.2);
+  --shadow-divine-lg: 0 8px 32px oklch(0 0 0 / 0.2), 0 0 50px oklch(0.7 0.2 285 / 0.25);
+  --shadow-divine-xl: 0 16px 48px oklch(0 0 0 / 0.25), 0 0 80px oklch(0.7 0.2 285 / 0.3);
+}
+
+/* === Global Resets === */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  font-family: var(--font-primary);
+  line-height: 1.6;
+  font-weight: 400;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: var(--color-void-950);
+  color: oklch(0.96 0 0);
+}
+
+/* === Premium Utility Classes === */
+
+@layer utilities {
+  /* === Advanced Glassmorphism === */
+
+  .glass-supreme {
+    background: linear-gradient(135deg,
+        oklch(1 0 0 / 0.15) 0%,
+        oklch(1 0 0 / 0.08) 100%);
+    backdrop-filter: blur(32px) saturate(200%);
+    -webkit-backdrop-filter: blur(32px) saturate(200%);
+    border: 1.5px solid oklch(1 0 0 / 0.2);
+    box-shadow:
+      0 8px 32px oklch(0 0 0 / 0.25),
+      inset 0 1px 0 oklch(1 0 0 / 0.15),
+      inset 0 -1px 0 oklch(0 0 0 / 0.15);
+  }
+
+  .glass-divine {
+    background: linear-gradient(135deg,
+        var(--glass-surface-3) 0%,
+        var(--glass-surface-2) 50%,
+        var(--glass-surface-1) 100%);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow-divine-md);
+  }
+
+  .glass-elevated {
+    background: linear-gradient(145deg,
+        oklch(1 0 0 / 0.12) 0%,
+        oklch(1 0 0 / 0.06) 100%);
+    backdrop-filter: blur(20px);
+    border: 1px solid oklch(1 0 0 / 0.18);
+    box-shadow:
+      0 12px 40px oklch(0 0 0 / 0.3),
+      0 0 0 1px oklch(1 0 0 / 0.05) inset;
+  }
+
+  /* === Luminous Backgrounds === */
+
+  .bg-constellation {
+    background:
+      radial-gradient(circle at 15% 20%, var(--color-admin-violet) 0%, transparent 40%),
+      radial-gradient(circle at 85% 30%, var(--color-admin-cyan) 0%, transparent 45%),
+      radial-gradient(circle at 50% 70%, var(--color-admin-magenta) 0%, transparent 50%),
+      radial-gradient(circle at 25% 85%, var(--color-admin-emerald) 0%, transparent 40%),
+      radial-gradient(circle at 75% 90%, var(--color-admin-amber) 0%, transparent 45%),
+      linear-gradient(180deg, var(--color-void-950) 0%, var(--color-void-900) 100%);
+    animation: constellation-drift 25s ease-in-out infinite;
+  }
+
+  .bg-matrix {
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 2px, var(--color-admin-cyan) 2px, var(--color-admin-cyan) 3px),
+      repeating-linear-gradient(90deg, transparent, transparent 2px, var(--color-admin-cyan) 2px, var(--color-admin-cyan) 3px);
+    background-size: 60px 60px;
+    opacity: 0.08;
+    animation: matrix-slide 25s linear infinite;
+  }
+
+  .bg-nebula {
+    background:
+      radial-gradient(ellipse at 30% 40%, var(--color-glow-purple) 0%, transparent 60%),
+      radial-gradient(ellipse at 70% 60%, var(--color-glow-cyan) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 80%, var(--color-glow-pink) 0%, transparent 55%),
+      var(--color-void-950);
+    background-size: 150% 150%;
+    animation: nebula-flow 30s ease-in-out infinite;
+  }
+
+  /* === Magnetic Elements === */
+
+  .magnetic-card {
+    position: relative;
+    transition: transform 0.2s ease-out;
+    transform-style: preserve-3d;
+  }
+
+  .magnetic-card::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    background: linear-gradient(45deg, var(--color-admin-cyan), var(--color-admin-violet), var(--color-admin-magenta));
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity 0.3s;
+    z-index: -1;
+    filter: blur(10px);
+  }
+
+  .magnetic-card:hover::before {
+    opacity: 0.6;
+  }
+
+  .magnetic-card:hover {
+    transform: translateY(-12px) scale(1.03);
+    z-index: 10;
+  }
+
+  /* === Gradient Text Effects === */
+
+  .text-holographic {
+    background: linear-gradient(45deg,
+        var(--color-admin-cyan),
+        var(--color-admin-violet),
+        var(--color-admin-magenta),
+        var(--color-admin-cyan));
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: holographic-shimmer 4s ease infinite;
+  }
+
+  .text-electric {
+    color: transparent;
+    background: linear-gradient(90deg, var(--color-admin-cyan), var(--color-admin-emerald));
+    -webkit-background-clip: text;
+    background-clip: text;
+    text-shadow:
+      0 0 20px var(--color-glow-cyan),
+      0 0 40px var(--color-glow-cyan);
+  }
+
+  .text-shimmer {
+    background: linear-gradient(90deg,
+        oklch(0.95 0 0) 0%,
+        oklch(1 0 0) 50%,
+        oklch(0.95 0 0) 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmer-flow 3s linear infinite;
+  }
+
+  /* === Premium Buttons === */
+
+  .btn-supreme {
+    position: relative;
+    padding: 1rem 2.5rem;
+    background: linear-gradient(135deg, var(--color-admin-cyan), var(--color-admin-violet));
+    border: none;
+    border-radius: 1rem;
+    color: white;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow:
+      0 4px 20px oklch(0.7 0.22 290 / 0.5),
+      0 0 30px oklch(0.82 0.18 200 / 0.3),
+      inset 0 1px 0 oklch(1 0 0 / 0.25);
+  }
+
+  .btn-supreme::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, oklch(1 0 0 / 0.4), transparent);
+    transition: left 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .btn-supreme:hover {
+    transform: translateY(-4px) scale(1.05);
+    box-shadow:
+      0 12px 40px oklch(0.7 0.22 290 / 0.7),
+      0 0 60px oklch(0.82 0.18 200 / 0.5),
+      inset 0 1px 0 oklch(1 0 0 / 0.35);
+  }
+
+  .btn-supreme:hover::before {
+    left: 100%;
+  }
+
+  .btn-supreme:active {
+    transform: translateY(-2px) scale(1.02);
+  }
+
+  .btn-divine {
+    background: linear-gradient(135deg,
+        var(--glass-surface-3) 0%,
+        var(--glass-surface-2) 100%);
+    backdrop-filter: blur(16px);
+    border: 1.5px solid var(--glass-border);
+    padding: 0.875rem 2rem;
+    border-radius: 0.875rem;
+    color: oklch(0.95 0 0);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 16px oklch(0 0 0 / 0.2);
+  }
+
+  .btn-divine:hover {
+    background: linear-gradient(135deg,
+        oklch(1 0 0 / 0.18) 0%,
+        oklch(1 0 0 / 0.12) 100%);
+    border-color: oklch(1 0 0 / 0.3);
+    transform: translateY(-3px);
+    box-shadow:
+      0 8px 24px oklch(0 0 0 / 0.3),
+      0 0 40px oklch(0.82 0.18 200 / 0.3);
+  }
+
+  /* === Premium Cards === */
+
+  .card-luminous {
+    position: relative;
+    background: linear-gradient(145deg,
+        var(--glass-surface-3),
+        var(--glass-surface-1));
+    backdrop-filter: blur(24px);
+    border: 1px solid var(--glass-border);
+    border-radius: 1.5rem;
+    padding: 2rem;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: var(--shadow-divine-sm);
+    overflow: hidden;
+  }
+
+  .card-luminous::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: conic-gradient(from 0deg,
+        transparent 0deg,
+        var(--color-glow-cyan) 90deg,
+        transparent 180deg,
+        var(--color-glow-purple) 270deg,
+        transparent 360deg);
+    opacity: 0;
+    transition: opacity 0.5s, transform 0.5s;
+    animation: card-rotate 6s linear infinite;
+  }
+
+  .card-luminous:hover::before {
+    opacity: 0.15;
+  }
+
+  .card-luminous:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: var(--shadow-divine-xl);
+    border-color: oklch(1 0 0 / 0.25);
+  }
+
+  .card-ethereal {
+    background: linear-gradient(135deg,
+        oklch(1 0 0 / 0.1) 0%,
+        oklch(1 0 0 / 0.05) 100%);
+    backdrop-filter: blur(20px);
+    border: 1px solid oklch(1 0 0 / 0.15);
+    box-shadow:
+      0 0 30px var(--color-glow-cyan),
+      0 0 60px var(--color-glow-purple);
+    animation: divine-pulse 3s ease-in-out infinite;
+  }
+
+  .shine-effect {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .shine-effect::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    bottom: -50%;
+    left: -50%;
+    background: linear-gradient(to bottom,
+        transparent 0%,
+        oklch(1 0 0 / 0.1) 50%,
+        transparent 100%);
+    transform: rotateZ(45deg) translateX(-200%);
+    transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .shine-effect:hover::after {
+    transform: rotateZ(45deg) translateX(200%);
+  }
+
+  /* === Loading States === */
+
+  .pulse-divine {
+    animation: pulse-glow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  .skeleton-admin {
+    background: linear-gradient(90deg,
+        var(--color-void-800) 0%,
+        var(--color-void-700) 50%,
+        var(--color-void-800) 100%);
+    background-size: 200% 100%;
+    animation: skeleton-shimmer 1.5s ease-in-out infinite;
+  }
+
+  /* === Border Effects === */
+
+  .border-animated {
+    position: relative;
+    border: 2px solid transparent;
+    background: linear-gradient(var(--color-void-900), var(--color-void-900)) padding-box,
+      linear-gradient(45deg, var(--color-admin-cyan), var(--color-admin-violet), var(--color-admin-magenta)) border-box;
+    animation: border-flow 3s linear infinite;
+  }
+
+  .border-glow {
+    border: 1px solid var(--glass-border);
+    box-shadow:
+      0 0 20px var(--color-glow-cyan),
+      inset 0 0 20px var(--color-glow-purple);
+  }
+
+  /* === Data Visualization Elements === */
+
+  .stat-card {
+    position: relative;
+    padding: 1.5rem;
+    background: linear-gradient(135deg,
+        var(--glass-surface-3),
+        var(--glass-surface-1));
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 1.25rem;
+    overflow: hidden;
+    transition: all 0.3s ease;
+  }
+
+  .stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--color-admin-cyan), var(--color-admin-violet));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .stat-card:hover::before {
+    transform: scaleX(1);
+  }
+
+  .stat-card:hover {
+    transform: translateY(-6px);
+    box-shadow:
+      0 12px 30px oklch(0 0 0 / 0.3),
+      0 0 40px var(--color-glow-cyan);
+  }
+}
+
+/* === Animations === */
+
+@keyframes constellation-drift {
+
+  0%,
+  100% {
+    background-position: 0% 0%;
+  }
+
+  50% {
+    background-position: 100% 100%;
+  }
+}
+
+@keyframes matrix-slide {
+  0% {
+    background-position: 0 0;
+  }
+
+  100% {
+    background-position: 60px 60px;
+  }
+}
+
+@keyframes nebula-flow {
+
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes holographic-shimmer {
+
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes shimmer-flow {
+  0% {
+    background-position: -200% center;
+  }
+
+  100% {
+    background-position: 200% center;
+  }
+}
+
+@keyframes card-rotate {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes divine-pulse {
+
+  0%,
+  100% {
+    box-shadow:
+      0 0 30px var(--color-glow-cyan),
+      0 0 60px var(--color-glow-purple);
+  }
+
+  50% {
+    box-shadow:
+      0 0 50px var(--color-glow-cyan),
+      0 0 100px var(--color-glow-purple);
+  }
+}
+
+@keyframes pulse-glow {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.7;
+  }
+}
+
+@keyframes skeleton-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes border-flow {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+@keyframes float-gentle {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scale-in-center {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* === Responsive Typography === */
+
+.display-divine {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.heading-divine {
+  font-family: var(--font-display);
+  font-size: clamp(1.875rem, 4vw, 3rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.body-divine {
+  font-size: clamp(1rem, 1.5vw, 1.125rem);
+  line-height: 1.7;
+  letter-spacing: 0.01em;
+}
+
+/* === Focus & Accessibility === */
+
+:focus-visible {
+  outline: 2px solid var(--color-admin-cyan);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* === Selection === */
+
+::selection {
+  background: var(--color-admin-cyan);
+  color: var(--color-void-950);
+}
+
+/* === Premium Scrollbar === */
+
+::-webkit-scrollbar {
+  width: 14px;
+  height: 14px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-void-900);
+  border-radius: 7px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--color-admin-cyan), var(--color-admin-violet));
+  border-radius: 7px;
+  border: 3px solid var(--color-void-900);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, var(--color-admin-violet), var(--color-admin-magenta));
+  box-shadow: 0 0 10px var(--color-glow-cyan);
+}
+
+/* === Print Styles === */
+
+@media print {
+
+  .glass-supreme,
+  .glass-divine,
+  .glass-elevated {
+    background: white !important;
+    border: 1px solid #ccc !important;
+  }
+}
